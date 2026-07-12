@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    max-height: 100vh;
+    background: #0b0f19;
+    color: #ffffff;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ambient Moving Background Blobs */
+.ambient-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: drift 12s infinite alternate ease-in-out;
+}
+
+.blob1 {
+    width: 300px;
+    height: 300px;
+    background: #3a86ff;
+    top: -50px;
+    left: -50px;
+}
+
+.blob2 {
+    width: 400px;
+    height: 400px;
+    background: #00b4d8;
+    bottom: -100px;
+    right: -50px;
+    animation-delay: -4s;
+}
+
+/* App Main Glass Shell */
+.dashboard-container {
+    position: relative;
+    z-index: 10;
+    width: 440px;
+    max-height: 95vh;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 32px;
+    padding: 20px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* Search bar styling */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 4px 8px 4px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.search-box input {
+    flex: 1;
+    height: 44px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 15px;
+    padding: 0 12px;
+}
+
+.search-box input::placeholder { color: rgba(255, 255, 255, 0.4); }
+.search-icon { color: rgba(255, 255, 255, 0.4); font-size: 16px; }
+
+.geo-btn {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.geo-btn:hover { background: rgba(255, 255, 255, 0.2); color: #00b4d8; }
+
+/* Main Feature Spotlight Card */
+.main-card {
+    margin: 16px 0;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.location-time h2 { font-size: 24px; font-weight: 600; }
+.location-time p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+.hero-weather {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    gap: 24px;
+}
+
+.hero-weather i {
+    font-size: 72px;
+    color: #00b4d8;
+    filter: drop-shadow(0 10px 15px rgba(0, 180, 216, 0.3));
+}
+
+.temperature { font-size: 56px; font-weight: 700; line-height: 1; }
+.temperature span { font-size: 24px; font-weight: 400; vertical-align: super; }
+.condition { font-size: 15px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+/* Horizontal 5-Day Carousel */
+.forecast-section h3 { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+.forecast-row { display: flex; gap: 10px; justify-content: space-between; }
+
+.forecast-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.03);
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.forecast-item i { font-size: 18px; margin: 10px 0; color: rgba(255,255,255,0.8); }
+.forecast-item .f-temp { font-weight: 600; }
+
+.forecast-item:hover, .forecast-item.active {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+}
+.forecast-item.active i { color: #00b4d8; }
+
+/* Grid Dashboard Layout */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 12px;
+    transition: 0.3s transform;
+}
+.metric-card:hover { transform: scale(1.02); background: rgba(255, 255, 255, 0.05); }
+
+.card-header { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.4); }
+.card-header i { font-size: 14px; color: #00b4d8; }
+.card-value { font-size: 22px; font-weight: 600; margin: 6px 0 2px 0; }
+.card-value span { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.6); }
+.card-footer { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+/* UV Slider Component */
+.uv-bar { width: 100%; height: 8px; background:rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+.uv-progress { width: 0%; height: 100%; background: linear-gradient(90deg, #00d2ff, #ffdb01);transition: width 0.4s ease-in-out; }
+
+/* --- Complex Pure-CSS Animations --- */
+
+/* Vector Drift background floating */
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.15); }
+}
+
+/* Realistic hanging rain cloud drop/bounce sequence */
+.rain-anim {
+    animation: bounceCloud 4s ease-in-out infinite;
+}
+@keyframes bounceCloud {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Compass indicator rotation */
+.spin-anim {
+    display: inline-block;
+    animation: compassTurn 6s linear infinite;
+}
+@keyframes compassTurn {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(15deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Soft breathing pulse for organic indicators */
+.pulse-anim {
+    animation: gentlePulse 2s infinite ease-in-out;
+}
+@keyframes gentlePulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+.error-toast {
+    background: rgba(255, 75, 75, 0.15);
+    border: 1px solid rgba(255, 75, 75, 0.3);
+    color: #ff6b6b;
+    padding: 10px 16px;
+    border-radius: 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
