@@ -55,6 +55,10 @@ body {
 
 /* App Main Glass Shell */
 .dashboard-container {
+    height:90vh;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
     position: relative;
     z-index: 10;
     width: 440px;
@@ -66,6 +70,7 @@ body {
     border-radius: 32px;
     padding: 20px;
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
 }
 
 /* Search bar styling */
@@ -107,7 +112,7 @@ body {
 
 /* Main Feature Spotlight Card */
 .main-card {
-    margin: 12px 0;
+    margin: 16px 0;
     padding: 12px 10px;
     background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
     border-radius: 24px;
@@ -242,4 +247,13 @@ body {
 @keyframes slideDown {
     0% { opacity: 0; transform: translateY(-10px); }
     100% { opacity: 1; transform: translateY(0); }
+}
+
+.main-card, .forecast-section, .metrics-grid {
+    flex-shrink: 1; /* Allows these elements to shrink if space is tight */
+}
+
+.dashboard-container::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
 }
